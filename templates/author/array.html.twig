@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Authors List</title>
+</head>
+<body>
+    <h1>List of Authors</h1>
+    {% set s=0 %}
+    <ul>
+        {% for author in authors %}
+            <li>{{ author.username|upper }}</li>
+            {%  set s=s+author.nb_books %}
+             <a href="{{ path('details_authors', {'id': author.id}) }}">details</a>
+        {% else %}
+        pas d'article trouvé
+        {% endfor %}    
+        <h1>{{s}}</h1>
+    </ul>
+</body>
+</html>

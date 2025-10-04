@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Authors List</title>
+</head>
+<body>
+    <h1>List of Authors</h1>
+  
+    <ul>
+         {% for author in authors %}
+            {% if author.id == id %} 
+                <li>Username: {{ author.username }}</li>
+                <li>Email: {{ author.email }}</li> 
+                <li>Picture: <img src="{{ author.picture }}" alt="{{ author.username }}" /></li> 
+                <li>Number of Books: {{ author.nb_books }}</li> 
+            {% endif %} 
+            {% else %} 
+            <li>Pas d'article trouvé</li>
+        {% endfor %}
+     </ul>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
