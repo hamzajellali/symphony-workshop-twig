@@ -1,0 +1,17 @@
+{# templates/author/add.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Add/Edit Author{% endblock %}
+
+{% block body %}
+<h1>{{ form.vars.value.id ? 'Edit Author' : 'Add Author' }}</h1>
+
+{{ form_start(form) }}
+    {{ form_row(form.username) }}
+    {{ form_row(form.email) }}
+{{ form_end(form) }} {# this will render the submit button from FormType #}
+
+
+<a href="{{ path('list_authors') }}">Back to list</a>
+{% endblock %}

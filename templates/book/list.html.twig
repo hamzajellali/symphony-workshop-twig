@@ -1,0 +1,43 @@
+<h2>Books</h2>
+
+<p>Published: {{ publishedCount }}, Unpublished: {{ unpublishedCount }}</p>
+
+<!-- Create New Book Button -->
+<p>
+    <a href="{{ path('book_add') }}" style="padding: 8px 12px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;">
+        Create New Book
+    </a>
+</p>
+
+{% if books is empty %}
+    <p>No Books found</p>
+{% else %}
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Publication Date</th>
+                <th>Published</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.publicationDate ? book.publicationDate|date('Y-m-d') : '' }}</td>
+                    <td>{{ book.enabled ? 'Yes' : 'No' }}</td>
+                    <td>{{ book.category }}</td>
+                    <td>{{ book.author.username }}</td>
+                    <td>
+                        <a href="{{ path('book_edit', {'id': book.id}) }}">Edit</a> |
+                        <a href="{{ path('book_delete', {'id': book.id}) }}">Delete</a> |
+                        <a href="{{ path('book_show', {'id': book.id}) }}">Show</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}

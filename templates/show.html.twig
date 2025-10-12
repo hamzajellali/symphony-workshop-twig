@@ -1,0 +1,23 @@
+{# templates/author/show.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Author Details{% endblock %}
+
+{% block body %}
+<h1>Author Details</h1>
+
+<p><strong>ID:</strong> {{ author.id }}</p>
+<p><strong>Username:</strong> {{ author.username }}</p>
+<p><strong>Email:</strong> {{ author.email }}</p>
+<p><strong>Number of Books:</strong> {{ author.nbBooks }}</p>
+{% if author.picture %}
+<p><strong>Picture:</strong><br>
+<img src="{{ author.picture }}" width="100" alt="{{ author.username }}">
+</p>
+{% endif %}
+
+<a href="{{ path('list_authors') }}">Back to list</a>
+<a href="{{ path('edit_author', {'id': author.id}) }}">Edit</a>
+<a href="{{ path('delete_author', {'id': author.id}) }}" onclick="return confirm('Are you sure?')">Delete</a>
+{% endblock %}

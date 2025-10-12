@@ -1,0 +1,48 @@
+{# templates/author/list.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Authors List{% endblock %}
+
+{% block body %}
+<h1>Authors List</h1>
+
+<a href="{{ path('add_author') }}" class="btn btn-success">Add New Author</a>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Picture</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Books</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for author in authors %}
+        <tr>
+            <td>{{ author.id }}</td>
+            <td>
+                {% if author.picture %}
+                    <img src="{{ author.picture }}" width="50" alt="{{ author.username }}">
+                {% endif %}
+            </td>
+            <td>{{ author.username }}</td>
+            <td>{{ author.email }}</td>
+            <td>{{ author.nbBooks }}</td>
+            <td>
+                <a href="{{ path('edit_author', {'id': author.id}) }}">Edit</a> |
+                <a href="{{ path('delete_author', {'id': author.id}) }}" onclick="return confirm('Are you sure?')">Delete</a> |
+                <a href="{{ path('show_author', {'id': author.id}) }}">View</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No authors found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

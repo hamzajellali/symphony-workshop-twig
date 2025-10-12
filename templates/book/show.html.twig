@@ -1,0 +1,5 @@
+<h2>{{ book.title }}</h2>
+<p>Author: {{ book.author.username }}</p>
+<p>Published: {{ book.enabled ? 'Yes' : 'No' }}</p>
+<p>Publication Date: {{ book.publicationDate|date('Y-m-d') }}</p>
+<a href="{{ path('book_list') }}">Back to list</a>

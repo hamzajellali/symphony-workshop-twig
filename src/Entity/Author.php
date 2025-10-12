@@ -19,6 +19,20 @@ class Author
     #[ORM\Column(length: 30, nullable: true)]
     private ?string $email = null;
 
+    #[ORM\Column]
+    private ?int $nbBooks = 0;
+
+    public function getNbBooks(): ?int
+    {
+        return $this->nbBooks;
+    }
+
+    public function setNbBooks(int $nbBooks): static
+    {
+        $this->nbBooks = $nbBooks;
+        return $this;
+    }
+
     public function getId(): ?int
     {
         return $this->id;
